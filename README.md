@@ -1,8 +1,8 @@
-# Python 2.7.18 for SCO OpenServer 5
+# Python 2 for SCO OpenServer 5
 
-A working build of [Python 2.7.18](https://www.python.org/) (April 2020 —
-the final 2.7 release) for **SCO OpenServer 5.0.7**, including TLS
-support via OpenSSL 1.0.2q.
+Python 2.7.18, the last Python 2, for the Python 2 scripts you already have. It has working HTTPS through TLS 1.2.
+
+**For anything new, use [Python 3.14](https://github.com/scoexpert/Python-for-SCO-OpenServer-5).** Scripts written for Python 2 generally don't run on Python 3 without changes, so the two are kept apart. They can be installed side by side.
 
 ```
 $ python --version
@@ -12,23 +12,9 @@ $ python -c 'import ssl; print ssl.OPENSSL_VERSION'
 OpenSSL 1.0.2q  20 Nov 2018
 ```
 
-Just want to run Python on your SCO box? Skip to **[Install](#install)**.
-
-## Why?
-
-SCO OpenServer 5 has no in-tree modern Python — the youngest publicly
-available was a much older 2.x. 2.7.18 brings about a decade of bug
-fixes and, importantly, modern TLS so HTTPS-using libraries (`urllib2`,
-`requests`, etc.) actually work against contemporary servers.
-
-Python 2 is end-of-life upstream, but it's the right target here:
-3.x needs C99-and-later compiler features that GCC 2.95 (the SCO native
-compiler) can't provide. 2.7 is the newest Python that builds with two
-trivial source patches.
-
 ## Install
 
-> **Fresh SCO box?** Install [curl with TLS](https://github.com/scoexpert/curl-7.88.1-for-SCO-OpenServer-5)
+> **Fresh SCO box?** Install [curl with TLS](https://github.com/scoexpert/curl-for-SCO-OpenServer-5)
 > first — that's the only file that needs to be transferred via `scp`.
 > After that, every release on scoexpert/* (including this one) fetches
 > over HTTPS from GitHub.
@@ -37,8 +23,8 @@ The full install is ~30 MB packaged. Fetch and extract directly on the
 SCO box:
 
 ```sh
-# On the SCO box (needs curl 7.88.1 installed — see curl-sco):
-/usr/local/bin/curl -LO https://github.com/scoexpert/Python-2.7.18-for-SCO-OpenServer-5/releases/download/v1.0.1/python-2.7.18-sco.tar.gz
+# On the SCO box:
+/usr/local/bin/curl -LO https://github.com/scoexpert/Python-2-for-SCO-OpenServer-5/releases/download/v1.0.1/python-2.7.18-sco.tar.gz
 gtar xzf python-2.7.18-sco.tar.gz
 # or with stock tools: gunzip -c python-2.7.18-sco.tar.gz | /usr/bin/tar xf -
 mv py_install /usr/local/python-2.7.18
@@ -98,10 +84,7 @@ Python 2.7.18 (default, May 24 2022, 02:17:05)
 You probably don't need to do this — the release tarball is what
 `build.sh` produces. But if you want to rebuild:
 
-This is a **native build, not a cross-build**. SCO's runtime loader
-hides certain libc symbols from binaries linked by GNU ld on Linux,
-which makes cross-compiling Python impractical. Native build with
-the SCO-supplied GCC 2.95.3 sidesteps the issue.
+This is built on the SCO machine itself, with GCC 2.95.3.
 
 ### Requirements
 
